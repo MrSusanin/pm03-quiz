@@ -15,13 +15,13 @@
     'bank-s5': 'Реабилитация'
   };
   var SERIES_COLORS = {
-    'pm03': '#3b82f6',
-    'bank-s1': '#0ea5e9',
-    'bank-s2': '#10b981',
-    'bank-s3': '#f59e0b',
-    'bank-s4': '#a855f7',
-    'bank-s5': '#ec4899',
-    'bank-all': '#14b8a6'
+    'pm03': 'var(--series-1)',
+    'bank-s1': 'var(--series-2)',
+    'bank-s2': 'var(--series-3)',
+    'bank-s3': 'var(--series-4)',
+    'bank-s4': 'var(--series-5)',
+    'bank-s5': 'var(--series-6)',
+    'bank-all': 'var(--series-7)'
   };
   var STORE = {
     theme: 'medquiz_theme_v1',
@@ -203,7 +203,7 @@
     return t ? t.short : testId;
   }
   function seriesColor(testId) {
-    return SERIES_COLORS[testId] || '#3b82f6';
+    return SERIES_COLORS[testId] || 'var(--series-1)';
   }
 
   /* ---------- theme ---------- */
@@ -211,7 +211,7 @@
   function applyTheme(theme) {
     var t = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
-    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#0a111f' : '#2563eb');
+    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#0a0a0a' : '#f3f3f3');
     if (el.themeToggle) {
       el.themeToggle.setAttribute('aria-label', t === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
       el.themeToggle.setAttribute('title', t === 'dark' ? 'Светлая тема' : 'Тёмная тема');
@@ -658,7 +658,7 @@
     var ringColor = 'var(--bad)';
     if (pct >= 90) { title = 'Отлично!'; ringColor = 'var(--good)'; }
     else if (pct >= 75) { title = 'Хорошо!'; ringColor = 'var(--accent)'; }
-    else if (pct >= 60) { title = 'Неплохо!'; ringColor = '#d97706'; }
+    else if (pct >= 60) { title = 'Неплохо!'; ringColor = 'var(--mid)'; }
 
     el.scorePercent.textContent = pct + '%';
     el.scoreRing.style.background = 'conic-gradient(' + ringColor + ' ' + (pct * 3.6) + 'deg, var(--ring-track) 0deg)';
