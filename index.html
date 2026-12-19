@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Интерактивные тесты ПМ.03 и готового банка: случайный порядок, мгновенная проверка, разбор ошибок, тёмная тема и график прогресса.">
+  <title>МедТест — ПМ.03 и готовый банк вопросов</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">М</div>
+      <div class="brand-text">
+        <strong>МедТест</strong>
+        <small>ПМ.03 · Готовый банк · прогресс</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app">
+    <!-- ================= HOME ================= -->
+    <main id="screen-home" class="screen">
+      <section class="card hero">
+        <span class="eyebrow">Подготовка к экзамену</span>
+        <h1>Выберите тест и проверьте себя</h1>
+        <p class="lead">Два банка вопросов: экзаменационный <strong>ПМ.03 «Профилактика»</strong> и <strong>готовый банк</strong> по медицинским навыкам, лабораторным методам, внутренним болезням, фтизиатрии и реабилитации. После каждого ответа сразу видно, верно ли вы ответили, и какой ответ правильный.</p>
+        <div class="hero-chips">
+          <span class="chip">Случайный порядок</span>
+          <span class="chip">Мгновенная проверка</span>
+          <span class="chip">Тёмная тема</span>
+          <span class="chip">График прогресса</span>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <div>
+          <h2>Выберите тест</h2>
+          <div class="sub">Можно решать целиком или случайной выборкой вопросов</div>
+        </div>
+      </div>
+      <div id="testGroups"></div>
+
+      <section class="card progress-card" id="progressSection" style="margin-top:22px">
+        <div class="progress-head">
+          <div>
+            <h2>Мой прогресс</h2>
+            <div class="sub">График результатов по попыткам — видно, улучшается ли результат</div>
+          </div>
+          <div class="progress-filter">
+            <label for="chartFilter">Показать:</label>
+            <select id="chartFilter" aria-label="Фильтр графика по тесту"></select>
+          </div>
+        </div>
+
+        <div id="storageNote" class="storage-note hidden"></div>
+
+        <div id="progressEmpty" class="chart-empty hidden">
+          <div class="chart-empty-icon" aria-hidden="true">📈</div>
+          <strong>Пока нет пройденных тестов</strong>
+          Выберите любой тест выше и ответьте на вопросы — здесь появится график ваших результатов.
+        </div>
+
+        <div id="progressContent" class="hidden">
+          <div class="stats-grid">
+            <div class="stat-box"><span class="stat-label">Попыток</span><span class="stat-value" id="statAttempts">0</span></div>
+            <div class="stat-box"><span class="stat-label">Лучший результат</span><span class="stat-value" id="statBest">—</span></div>
+            <div class="stat-box"><span class="stat-label">Последний результат</span><span class="stat-value" id="statLast">—</span></div>
+            <div class="stat-box"><span class="stat-label">Изменение</span><span class="stat-value" id="statDelta">—</span></div>
+          </div>
+          <div class="chart-wrap">
+            <div id="homeChart" class="chart-box" role="img" aria-label="График результатов тестов"></div>
+            <div id="chartLegend" class="chart-legend"></div>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="history-title">
+              <h3>Последние попытки</h3>
+              <button id="clearHistoryBtn" class="link-btn" type="button">Очистить историю</button>
+            </div>
+            <div id="historyRows"></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">Результаты и настройки сохраняются в вашем браузере и не передаются на сервер.<br>Некоторые вопросы готового банка имеют 3–4 варианта ответа — как в исходном документе.</p>
+    </main>
+
+    <!-- ================= SETUP ================= -->
+    <main id="screen-setup" class="screen hidden">
+      <button id="setupBack" class="back-link" type="button">← Все тесты</button>
+      <section class="card">
+        <div class="setup-head">
+          <div class="setup-icon" id="setupIcon" aria-hidden="true">ПМ</div>
+          <div class="setup-head-text">
+            <h1 id="setupTitle">Тест</h1>
+            <p class="lead" id="setupDesc"></p>
+            <div class="setup-meta" id="setupMeta"></div>
+            <div id="setupBest" class="setup-best hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card settings">
+        <h2>Настройки теста</h2>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Порядок вопросов</div>
+            <div class="hint">«Случайный» перемешивает вопросы при каждом запуске</div>
+          </div>
+          <div class="segmented" role="radiogroup" aria-label="Порядок вопросов">
+            <label><input type="radio" name="setupOrder" value="random" checked><span>Случайный</span></label>
+            <label><input type="radio" name="setupOrder" value="sequential"><span>По порядку</span></label>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Количество вопросов</div>
+            <div class="hint">Если выбрана часть — вопросы отбираются случайно из всего теста</div>
+          </div>
+          <select id="setupCount" aria-label="Количество вопросов"></select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Перемешивать варианты ответов</div>
+            <div class="hint">Буквы А–Г присваиваются вариантам после перемешивания</div>
+          </div>
+          <label class="switch" title="Перемешивать варианты ответов">
+            <input type="checkbox" id="setupShuffle" checked aria-label="Перемешивать варианты ответов">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <button id="setupStart" class="btn btn-primary btn-lg" type="button">Начать тест</button>
+        <p class="kbd-hint">С клавиатуры: <kbd>1</kbd>–<kbd>4</kbd> или <kbd>А</kbd> <kbd>Б</kbd> <kbd>В</kbd> <kbd>Г</kbd> — выбрать ответ, <kbd>Enter</kbd> — следующий вопрос.</p>
+      </section>
+    </main>
+
+    <!-- ================= QUIZ ================= -->
+    <main id="screen-quiz" class="screen hidden">
+      <section class="card quiz-head">
+        <div class="progress-info">
+          <span id="qCounter">Вопрос 1 из 1</span>
+          <span id="scoreInfo">Правильно: 0 из 0</span>
+        </div>
+        <div class="progress" id="progressWrap" role="progressbar" aria-label="Пройдено вопросов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </section>
+
+      <section class="card question-card">
+        <div class="q-meta">
+          <span class="badge" id="qBadge">Вопрос 1</span>
+          <span class="q-original" id="qOriginal"></span>
+        </div>
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
+        <div class="feedback hidden" id="feedback" aria-live="polite" aria-hidden="true">
+          <div class="feedback-icon" id="fbIcon" aria-hidden="true"></div>
+          <div class="feedback-body">
+            <div class="feedback-title" id="fbTitle"></div>
+            <div class="feedback-text" id="fbText"></div>
+          </div>
+        </div>
+        <div class="quiz-actions">
+          <button id="quitBtn" class="btn btn-ghost" type="button">Прервать тест</button>
+          <button id="nextBtn" class="btn btn-primary hidden" type="button">Следующий вопрос →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= RESULT ================= -->
+    <main id="screen-result" class="screen hidden">
+      <section class="card result-card">
+        <div class="result-top">
+          <div class="score-ring" id="scoreRing">
+            <div class="score-ring-inner"><span id="scorePercent">0%</span><small>результат</small></div>
+          </div>
+          <div>
+            <span class="eyebrow">Тест завершён</span>
+            <h1 id="resultTitle">Результат</h1>
+            <p class="lead" id="resultSummary"></p>
+            <p class="meta" id="resultMeta"></p>
+            <div class="delta-box neutral" id="deltaBox">
+              <span class="delta-arrow" id="deltaArrow" aria-hidden="true">•</span>
+              <span id="deltaText"></span>
+            </div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="againBtn" class="btn btn-primary" type="button">Пройти ещё раз</button>
+          <button id="retryMistakesBtn" class="btn btn-secondary hidden" type="button"><span>Повторить ошибки (<span id="mistakesCount">0</span>)</span></button>
+          <button id="homeBtn" class="btn btn-ghost" type="button">К тестам</button>
+        </div>
+      </section>
+
+      <section class="card result-progress hidden" id="resultProgressBlock">
+        <div class="result-progress-head">
+          <h2>Динамика результатов</h2>
+          <span class="sub" id="resultChartSub"></span>
+        </div>
+        <div class="chart-box" id="resultChart" role="img" aria-label="График результатов по этому тесту"></div>
+      </section>
+
+      <section class="card hidden" id="mistakesBlock">
+        <h2>Разбор ошибок <span class="count-pill" id="mistakesPill"></span></h2>
+        <div id="mistakesList"></div>
+      </section>
+
+      <section class="card">
+        <details id="allDetails">
+          <summary>Показать все вопросы и ответы</summary>
+          <div id="allList"></div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
